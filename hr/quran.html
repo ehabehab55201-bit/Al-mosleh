@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>القرآن الكريم</title>
+
+<style>
+
+body{
+font-family: "Amiri", serif;
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+margin:0;
+padding:0;
+}
+
+.page-header{
+text-align:center;
+padding:30px;
+}
+
+.container{
+width:90%;
+max-width:900px;
+margin:auto;
+}
+
+.surah-list{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.surah{
+background:rgba(255,255,255,0.1);
+padding:15px;
+border-radius:12px;
+text-align:center;
+cursor:pointer;
+transition:0.3s;
+}
+
+.surah:hover{
+background:rgba(255,255,255,0.2);
+transform:scale(1.05);
+}
+
+.ayat{
+margin-top:30px;
+background:rgba(255,255,255,0.1);
+padding:25px;
+border-radius:15px;
+font-size:22px;
+line-height:2.2;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="page-header">
+<h1>القرآن الكريم</h1>
+<p>اختر سورة لقراءة آياتها</p>
+</header>
+
+<main class="container">
+
+<div id="surahList" class="surah-list"></div>
+
+<div id="ayat" class="ayat"></div>
+
+</main>
+
+<script>
+
+const surahList = document.getElementById("surahList")
+const ayatDiv = document.getElementById("ayat")
+
+// تحميل جميع السور
+fetch("https://api.alquran.cloud/v1/surah")
+.then(res=>res.json())
+.then(data=>{
+
+data.data.forEach(surah=>{
+
+let div=document.createElement("div")
+div.className="surah"
+
+div.innerHTML=`
+${surah.number}. ${surah.name}
+`
+
+div.onclick=()=>loadSurah(surah.number)
+
+surahList.appendChild(div)
+
+})
+
+})
+
+function loadSurah(number){
+
+fetch(`https://api.alquran.cloud/v1/surah/${number}`)
+.then(res=>res.json())
+.then(data=>{
+
+let ayat=""
+
+data.data.ayahs.forEach(a=>{
+ayat+=a.text+" ۝ "
+})
+
+ayatDiv.innerHTML=`
+<h2>${data.data.name}</h2>
+<p>${ayat}</p>
+`
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

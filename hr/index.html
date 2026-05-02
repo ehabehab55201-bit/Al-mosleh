@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <link rel="icon" href="WhatsApp Image 2026-02-17 at 1.32.02 PM.jpeg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> المُصلح</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Tahoma", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        linear-gradient(rgba(8, 35, 32, 0.082), rgba(8, 35, 32, 0.13)),
+        url('https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* طبقة زخرفة إسلامية */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.10) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.05) 0 2px, transparent 3px),
+        radial-gradient(circle at 60% 80%, rgba(212, 175, 55, 0.08) 0 2px, transparent 3px);
+      background-size: 120px 120px;
+      pointer-events: none;
+    }
+
+    .login-box {
+      width: 90%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 35px 28px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.30);
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-icon {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      color: #f7f3e9;
+      margin-bottom: 8px;
+      font-size: 30px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #d8c9a3;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #f2ead7;
+      font-size: 14px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      outline: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .input-group input::placeholder {
+      color: #d9d9d9;
+    }
+
+    .input-group input:focus {
+      border-color: #d4af37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .remember {
+      color: #f1ead7;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .forgot {
+      color: #d4af37;
+      text-decoration: none;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .forgot:hover {
+      color: #f0cf63;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #b9972f, #d4af37);
+      color: #17352f;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 14px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #f6f0e4;
+      min-height: 20px;
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 16px;
+      color: #d9cfba;
+      font-size: 13px;
+    }
+
+    .footer-text a {
+      color: #d4af37;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media (max-width: 480px) {
+      .login-box {
+        padding: 28px 20px;
+      }
+
+      .login-box h2 {
+        font-size: 25px;
+      }
+
+      .subtitle {
+        font-size: 13px;
+      }
+
+      .options {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <div class="top-icon"></div>
+    <h2>تسجيل الدخول الي المُصلح</h2>
+    <p class="subtitle">مرحبًا بك، قم بتسجيل الدخول للمتابعة</p>
+
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" placeholder="أدخل البريد الإلكتروني" />
+      </div>
+
+      <div class="input-group">
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" placeholder="أدخل كلمة المرور" />
+      </div>
+
+      <div class="options">
+        <label class="remember">
+          <input type="checkbox" />
+          تذكرني
+        </label>
+        <a href="login.html" class="forgot">نسيت كلمة المرور؟</a>
+      </div>
+
+      <button type="button" class="btn" onclick="login()">دخول</button>
+      <div class="message" id="message"></div>
+    </form>
+
+
+    <div class="footer-text">
+      ليس لديك حساب؟ <a href="register.html">إنشاء حساب</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (email === "" || password === "") {
+        message.textContent = "من فضلك املأ جميع الحقول";
+        message.style.color = "#ffb3b3";
+        return;
+      }
+
+      if (!email.includes("@")) {
+        message.textContent = "من فضلك أدخل بريد إلكتروني صحيح";
+        message.style.color = "#ffb3b3";
+        return;
+      }
+
+      message.textContent = "تم تسجيل الدخول بنجاح";
+      message.style.color = "#c8f7c5";
+      window.location.href = "on.html";
+    });
+  </script>
+<script>
+function login(){
+    window.location.href = "on.html";
+}
+</script>
+</body>
+</html>

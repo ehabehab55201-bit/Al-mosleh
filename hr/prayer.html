@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متابعة الصلوات</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255, 215, 120, 0.12), transparent 30%),
+        linear-gradient(135deg, #0b1f1a, #123c33, #0f2d26);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(45deg, rgba(255,255,255,0.02) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.02) 75%, transparent 75%, transparent);
+      background-size: 24px 24px, 60px 60px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 30px 15px 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 34px;
+      color: #f7df8c;
+    }
+
+    .page-header p {
+      margin-top: 10px;
+      color: #d8eadf;
+      font-size: 17px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .content-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 22px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .content-card h2 {
+      margin-top: 0;
+      color: #f7df8c;
+    }
+
+    .points-box {
+      background: linear-gradient(135deg, #d4af37, #f4d56c);
+      color: #13251f;
+      padding: 20px;
+      border-radius: 18px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    .points-box small {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: normal;
+      color: #244236;
+    }
+
+    .prayer-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: 0.25s;
+    }
+
+    .prayer-item.done {
+      background: rgba(46, 125, 50, 0.28);
+      border-color: rgba(144, 238, 144, 0.18);
+    }
+
+    .prayer-item label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 19px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .prayer-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: #d4af37;
+      cursor: pointer;
+    }
+
+    .prayer-points {
+      color: #ffe9a0;
+      font-weight: bold;
+      white-space: nowrap;
+      font-size: 15px;
+    }
+
+    .date-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      color: #d9eee3;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .reset-btn,
+    .clear-points-btn {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.25s;
+    }
+
+    .reset-btn {
+      background: linear-gradient(135deg, #1e8d69, #36b48a);
+      color: white;
+    }
+
+    .clear-points-btn {
+      background: linear-gradient(135deg, #9b1c1c, #d84141);
+      color: white;
+    }
+
+    .reset-btn:hover,
+    .clear-points-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 600px) {
+      .page-header h1 {
+        font-size: 28px;
+      }
+
+      .prayer-item label {
+        font-size: 17px;
+      }
+
+      .points-box {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <header class="page-header">
+    <h1>متابعة الصلوات</h1>
+    <p>علّم على كل صلاة وخد 10 نقاط</p>
+  </header>
+
+  <main class="container">
+    <section class="content-card">
+      <h2>نقاطك الحالية</h2>
+      <div class="points-box">
+        <span id="points">0</span> نقطة
+        <small>كل صلاة = 10 نقاط</small>
+      </div>
+      <div class="date-box" id="todayBox"></div>
+    </section>
+
+    <section class="content-card">
+      <h2>الصلوات الخمس</h2>
+
+      <div class="prayer-item" id="item-fajr">
+        <label>
+          <input type="checkbox" class="prayer-check" data-prayer="fajr" />
+          الفجر
+        </label>
+        <span class="prayer-points">+10</span>
+      </div>
+
+      <div class="prayer-item" id="item-dhuhr">
+        <label>
+          <input type="checkbox" class="prayer-check" data-prayer="dhuhr" />
+          الظهر
+        </label>
+        <span class="prayer-points">+10</span>
+      </div>
+
+      <div class="prayer-item" id="item-asr">
+        <label>
+          <input type="checkbox" class="prayer-check" data-prayer="asr" />
+          العصر
+        </label>
+        <span class="prayer-points">+10</span>
+      </div>
+
+      <div class="prayer-item" id="item-maghrib">
+        <label>
+          <input type="checkbox" class="prayer-check" data-prayer="maghrib" />
+          المغرب
+        </label>
+        <span class="prayer-points">+10</span>
+      </div>
+
+      <div class="prayer-item" id="item-isha">
+        <label>
+          <input type="checkbox" class="prayer-check" data-prayer="isha" />
+          العشاء
+        </label>
+        <span class="prayer-points">+10</span>
+      </div>
+
+      <div class="buttons-row">
+        <button class="reset-btn" onclick="resetPrayers()">إعادة تعيين اليوم</button>
+        <button class="clear-points-btn" onclick="clearAllPoints()">تصفير كل النقاط</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const POINTS_PER_PRAYER = 10;
+
+    const prayerChecks = document.querySelectorAll(".prayer-check");
+    const pointsEl = document.getElementById("points");
+    const todayBox = document.getElementById("todayBox");
+
+    function getTodayKey() {
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, "0");
+      const day = String(today.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function getTodayArabic() {
+      const today = new Date();
+      return today.toLocaleDateString("ar-EG", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+
+    function getSavedPoints() {
+      return parseInt(localStorage.getItem("prayer_points_total")) || 0;
+    }
+
+    function setSavedPoints(value) {
+      localStorage.setItem("prayer_points_total", value);
+    }
+
+    function getPrayerState() {
+      return JSON.parse(localStorage.getItem("daily_prayer_state")) || {};
+    }
+
+    function setPrayerState(state) {
+      localStorage.setItem("daily_prayer_state", JSON.stringify(state));
+    }
+
+    function checkNewDay() {
+      const savedDate = localStorage.getItem("prayer_last_date");
+      const todayKey = getTodayKey();
+
+      if (savedDate !== todayKey) {
+        const emptyState = {
+          fajr: false,
+          dhuhr: false,
+          asr: false,
+          maghrib: false,
+          isha: false
+        };
+
+        setPrayerState(emptyState);
+        localStorage.setItem("prayer_last_date", todayKey);
+      }
+    }
+
+    function updatePointsDisplay() {
+      pointsEl.textContent = getSavedPoints();
+    }
+
+    function updatePrayerUI() {
+      const state = getPrayerState();
+
+      prayerChecks.forEach(check => {
+        const prayerName = check.dataset.prayer;
+        const item = document.getElementById(`item-${prayerName}`);
+        const isChecked = !!state[prayerName];
+
+        check.checked = isChecked;
+
+        if (item) {
+          item.classList.toggle("done", isChecked);
+        }
+      });
+    }
+
+   function handlePrayerChange(event) {
+
+  alert("✨ صلِّ على النبي ﷺ ✨");
+
+  const check = event.target;
+  const prayerName = check.dataset.prayer;
+  const state = getPrayerState();
+  let totalPoints = getSavedPoints();
+
+  if (check.checked && !state[prayerName]) {
+    state[prayerName] = true;
+    totalPoints += POINTS_PER_PRAYER;
+  }
+  else if (!check.checked && state[prayerName]) {
+    state[prayerName] = false;
+    totalPoints -= POINTS_PER_PRAYER;
+    if (totalPoints < 0) totalPoints = 0;
+  }
+
+  setPrayerState(state);
+  setSavedPoints(totalPoints);
+  updatePointsDisplay();
+  updatePrayerUI();
+}
+
+
+    function resetPrayers() {
+      const emptyState = {
+        fajr: false,
+        dhuhr: false,
+        asr: false,
+        maghrib: false,
+        isha: false
+      };
+
+      const currentState = getPrayerState();
+      let totalPoints = getSavedPoints();
+
+      Object.keys(currentState).forEach(prayer => {
+        if (currentState[prayer]) {
+          totalPoints -= POINTS_PER_PRAYER;
+        }
+      });
+
+      if (totalPoints < 0) totalPoints = 0;
+
+      setPrayerState(emptyState);
+      setSavedPoints(totalPoints);
+      updatePointsDisplay();
+      updatePrayerUI();
+    }
+
+    function clearAllPoints() {
+      const emptyState = {
+        fajr: false,
+        dhuhr: false,
+        asr: false,
+        maghrib: false,
+        isha: false
+      };
+
+      setPrayerState(emptyState);
+      setSavedPoints(0);
+      updatePointsDisplay();
+      updatePrayerUI();
+    }
+
+    prayerChecks.forEach(check => {
+      check.addEventListener("change", handlePrayerChange);
+    });
+
+    checkNewDay();
+    updatePointsDisplay();
+    updatePrayerUI();
+    todayBox.textContent = `متابعة اليوم: ${getTodayArabic()}`;
+  </script>
+</body>
+</html>

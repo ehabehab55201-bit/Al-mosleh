@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأذكار</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at top, rgba(255, 223, 120, 0.16), transparent 20%),
+        linear-gradient(180deg, #07131f 0%, #0b2230 35%, #10382f 70%, #0c241d 100%);
+      position: relative;
+    }
+
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        radial-gradient(rgba(255,215,130,0.04) 1px, transparent 1px);
+      background-size: 24px 24px, 60px 60px;
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 50%;
+      animation: blink 3s infinite ease-in-out;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    .moon {
+      position: fixed;
+      top: 70px;
+      left: 9%;
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff9d8, #f3d57a 60%, #d3aa47 100%);
+      box-shadow:
+        0 0 25px rgba(255, 223, 135, 0.65),
+        0 0 60px rgba(255, 223, 135, 0.28);
+      z-index: 1;
+      animation: moonFloat 6s ease-in-out infinite;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      right: -10px;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #0b2130;
+    }
+
+    @keyframes moonFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    .page-header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px 18px 20px;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 34px;
+      color: #fff3bf;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+
+    .page-header p {
+      margin: 10px 0 0;
+      color: #d6eadf;
+      font-size: 16px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: auto;
+      padding: 10px 16px 150px;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .limit-label {
+      color: #f5e6a8;
+      font-weight: bold;
+    }
+
+    .limit-btn {
+      border: none;
+      cursor: pointer;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-weight: bold;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .limit-btn.active {
+      background: linear-gradient(135deg, #1e8d69, #36b48a);
+      color: #fff;
+    }
+
+    .section-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+      backdrop-filter: blur(9px);
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      color: #ffeaa0;
+      font-size: 26px;
+      text-align: center;
+    }
+
+    .section-note {
+      text-align: center;
+      margin: -4px 0 18px;
+      color: #dcefe3;
+      font-size: 14px;
+    }
+
+    .azkar-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .zekr-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .zekr-text {
+      line-height: 2;
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .zekr-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .counter-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #f8e8b0;
+      font-weight: bold;
+    }
+
+    .counter-circle {
+      min-width: 70px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      text-align: center;
+      background: rgba(255,255,255,0.08);
+      color: #fff6ce;
+    }
+
+    .tasbeeh-btn {
+      border: none;
+      cursor: pointer;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #d4af37, #f5dc8f);
+      color: #11261f;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .done-badge {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1b7f58, #2dae7a);
+      font-weight: bold;
+      color: white;
+      display: none;
+    }
+
+    .mosque {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 150px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.96;
+    }
+
+    .mosque svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .page-header h1 {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 22px;
+      }
+
+      .zekr-text {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+
+  <header class="page-header">
+    <h1>الأذكار</h1>
+  </header>
+
+  <main class="container">
+    <div class="controls-bar">
+      <span class="limit-label">اختر العدد:</span>
+      <button class="limit-btn active" onclick="setLimit(33)">33</button>
+      <button class="limit-btn" onclick="setLimit(100)">100</button>
+    </div>
+
+    <section class="section-card">
+      <h2 class="section-title">أذكار الصباح</h2>
+      <p class="section-note">كل ذكر له عداد مستقل</p>
+      <div class="azkar-list" id="morningList"></div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">أذكار المساء</h2>
+      <p class="section-note">يتم حفظ التقدم تلقائيًا</p>
+      <div class="azkar-list" id="eveningList"></div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">أذكار النوم</h2>
+      <p class="section-note">اختر 33 أو 100 حسب ما تريد</p>
+      <div class="azkar-list" id="sleepList"></div>
+    </section>
+  </main>
+
+  <div class="mosque">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#061710" d="M0,220 L0,150 L80,150 L80,100 L120,100 L120,150 L180,150 L180,70 L250,70 L250,150 L320,150 L320,120 L350,120 L350,150 L420,150 L420,90 L500,90 L500,150 L570,150 L570,40 L640,40 L640,150 L690,150 L690,110 L720,80 L750,110 L750,150 L820,150 L820,70 L900,70 L900,150 L980,150 L980,100 L1020,100 L1020,150 L1100,150 L1100,55 L1160,55 L1160,150 L1220,150 L1220,95 L1260,95 L1260,150 L1320,150 L1320,120 L1360,120 L1360,150 L1440,150 L1440,220 Z"/>
+      <rect x="695" y="15" width="10" height="65" fill="#061710"/>
+      <path d="M700 5 C688 10,688 26,700 30 C710 24,710 10,700 5 Z" fill="#d9b85a"/>
+    </svg>
+  </div>
+
+  <script>
+    const azkarData = {
+      morning: [
+        "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",
+        "اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.",
+        "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.",
+        "اللهم إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمدًا عبدك ورسولك.",
+        "اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.",
+        "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.",
+        "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.",
+        "سبحان الله وبحمده.",
+        "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري."
+      ],
+      evening: [
+        "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",
+        "اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.",
+        "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.",
+        "اللهم إني أمسيت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمدًا عبدك ورسولك.",
+        "اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.",
+        "أعوذ بكلمات الله التامات من شر ما خلق.",
+        "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.",
+        "سبحان الله وبحمده."
+      ],
+      sleep: [
+        "باسمك ربي وضعت جنبي وبك أرفعه، فإن أمسكت نفسي فارحمها وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.",
+        "اللهم باسمك أموت وأحيا.",
+        "اللهم قني عذابك يوم تبعث عبادك.",
+        "سبحان الله، والحمد لله، والله أكبر.",
+        "قراءة آية الكرسي.",
+        "قراءة سورة الإخلاص والفلق والناس."
+      ]
+    };
+
+    let currentLimit = parseInt(localStorage.getItem("azkar_limit")) || 33;
+
+    function saveCounter(key, value) {
+      localStorage.setItem(key, value);
+    }
+
+    function getCounter(key) {
+      return parseInt(localStorage.getItem(key)) || 0;
+    }
+
+    function setLimit(limit) {
+      currentLimit = limit;
+      localStorage.setItem("azkar_limit", limit);
+      updateLimitButtons();
+      renderAllAzkar();
+    }
+
+    function updateLimitButtons() {
+      document.querySelectorAll(".limit-btn").forEach(btn => {
+        btn.classList.remove("active");
+        if (parseInt(btn.textContent) === currentLimit) {
+          btn.classList.add("active");
+        }
+      });
+    }
+
+    function createZekrCard(sectionName, text, index) {
+      const key = `${sectionName}_${index}_${currentLimit}`;
+      const count = getCounter(key);
+      const done = count >= currentLimit;
+
+      return `
+        <div class="zekr-card">
+          <div class="zekr-text">${text}</div>
+          <div class="zekr-footer">
+            <div class="counter-info">
+              <div class="counter-circle" id="counter-${sectionName}-${index}">${count} / ${currentLimit}</div>
+              <div class="done-badge" id="done-${sectionName}-${index}" style="display:${done ? 'inline-block' : 'none'};">تم ✅</div>
+            </div>
+            <button class="tasbeeh-btn" onclick="incrementZekr('${sectionName}', ${index})">تسبيح +</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSection(sectionName, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = azkarData[sectionName]
+        .map((text, index) => createZekrCard(sectionName, text, index))
+        .join("");
+    }
+
+    function renderAllAzkar() {
+      renderSection("morning", "morningList");
+      renderSection("evening", "eveningList");
+      renderSection("sleep", "sleepList");
+    }
+
+    function incrementZekr(sectionName, index) {
+      const key = `${sectionName}_${index}_${currentLimit}`;
+      let count = getCounter(key);
+
+      if (count < currentLimit) {
+        count++;
+        saveCounter(key, count);
+      }
+
+      const counterEl = document.getElementById(`counter-${sectionName}-${index}`);
+      const doneEl = document.getElementById(`done-${sectionName}-${index}`);
+
+      if (counterEl) {
+        counterEl.textContent = `${count} / ${currentLimit}`;
+      }
+
+      if (count >= currentLimit && doneEl) {
+        doneEl.style.display = "inline-block";
+      }
+    }
+
+    function createStars() {
+      const stars = document.getElementById("stars");
+      for (let i = 0; i < 45; i++) {
+        const s = document.createElement("span");
+        s.className = "star";
+        s.style.top = Math.random() * 100 + "%";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.animationDelay = (Math.random() * 4) + "s";
+        s.style.opacity = Math.random();
+        stars.appendChild(s);
+      }
+    }
+
+    createStars();
+    updateLimitButtons();
+    renderAllAzkar();
+  </script>
+</body>
+</html>

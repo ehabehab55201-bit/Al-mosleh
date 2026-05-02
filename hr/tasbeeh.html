@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المُصلح | عداد التسبيح</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars"></div>
+
+  <header class="sub-hero">
+    <div class="moon small-moon"></div>
+    <div class="logo-box small-logo">
+      <div class="logo-icon">☪</div>
+      <div>
+        <h1 class="logo-text">المُصلح</h1>
+        <p class="logo-sub">عداد التسبيح</p>
+      </div>
+    </div>
+  </header>
+
+    <main class="container page-container"
+    <div class="page-head">
+      <h2>عداد التسبيح</h2>
+      <!--<a href="index.html" class="gold-btn">العودة للرئيسية</a>>-->
+    </div>
+
+    <section class="content-card tasbeeh-center">
+      <select id="zekrSelect" class="full-select">
+        <option value="سبحان الله">سبحان الله</option>
+        <option value="الحمد لله">الحمد لله</option>
+        <option value="الله أكبر">الله أكبر</option>
+        <option value="لا إله إلا الله">لا إله إلا الله</option>
+        <option value="أستغفر الله">أستغفر الله</option>
+        <option value="اللهم صل على سيدنا محمد">اللهم صل على سيدنا محمد</option>
+      </select>
+
+      <div class="tasbeeh-display" id="tasbeehCount">0</div>
+
+      <div class="form-row center-row">
+        <button class="gold-btn" onclick="increaseTasbeeh()">تسبيحة +1</button>
+        <button class="gold-btn light-btn" onclick="resetTasbeeh()">إعادة</button>
+      </div>
+
+      <p class="small-note" id="selectedZekrText">الذكر: سبحان الله</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

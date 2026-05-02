@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المُصلح | الصفحة الرئيسية</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Cairo",sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#071a16,#0d2e28,#103b33);
+color:white;
+min-height:100vh;
+}
+
+.bg-overlay{
+position:fixed;
+inset:0;
+background-image:
+radial-gradient(rgba(255,255,255,0.05) 1px,transparent 1px);
+background-size:40px 40px;
+z-index:-1;
+}
+
+.hero{
+text-align:center;
+padding:60px 20px;
+position:relative;
+}
+
+.moon{
+width:120px;
+height:120px;
+background:#ffd700;
+border-radius:50%;
+position:absolute;
+top:40px;
+left:50%;
+transform:translateX(-50%);
+filter:blur(1px);
+opacity:.2;
+}
+
+.logo-box{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+margin-top:40px;
+}
+
+.logo-icon img{
+width:70px;
+height:70px;
+object-fit:contain;
+border-radius:50%;
+box-shadow:0 0 15px rgba(255,215,0,.6);
+}
+
+.logo-box h1{
+font-size:40px;
+font-weight:800;
+}
+
+.logo-box p{
+font-size:16px;
+opacity:.8;
+}
+
+.mosque{
+margin-top:30px;
+position:relative;
+height:120px;
+}
+
+.dome{
+width:120px;
+height:60px;
+background:#1c6b5c;
+border-radius:120px 120px 0 0;
+margin:auto;
+}
+
+.base{
+width:200px;
+height:40px;
+background:#14483f;
+margin:auto;
+}
+
+.minaret{
+width:20px;
+height:90px;
+background:#1c6b5c;
+position:absolute;
+top:10px;
+}
+
+.minaret.left{
+left:35%;
+}
+
+.minaret.right{
+right:35%;
+}
+
+.container{
+padding:40px 20px;
+max-width:1100px;
+margin:auto;
+}
+
+.section-title{
+text-align:center;
+font-size:28px;
+margin-bottom:30px;
+}
+
+.cards-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.feature-card{
+background:#185749;
+border-radius:15px;
+padding:25px;
+text-align:center;
+text-decoration:none;
+color:white;
+transition:.3s;
+box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+.feature-card:hover{
+transform:translateY(-6px);
+background:#185d4f;
+}
+
+.card-icon{
+font-size:35px;
+display:block;
+margin-bottom:10px;
+}
+
+.feature-card h3{
+font-size:20px;
+margin-bottom:5px;
+}
+
+.feature-card p{
+font-size:14px;
+opacity:.8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg-overlay"></div>
+
+<header class="hero">
+
+<div class="moon"></div>
+
+<div class="logo-box">
+
+<div class="logo-icon">
+<img src="WhatsApp Image 2026-02-17 at 1.32.02 PM.jpeg" alt="Logo">
+</div>
+
+<div>
+<h1>المُصلح</h1>
+<p>صفحة إسلامية متكاملة</p>
+</div>
+
+</div>
+
+<div class="mosque">
+
+<div class="minaret left"></div>
+<div class="minaret right"></div>
+
+<div class="dome"></div>
+<div class="base"></div>
+
+</div>
+
+</header>
+
+<main class="container">
+
+<section class="home-section">
+
+<h2 class="section-title">الأقسام الرئيسية</h2>
+
+<div class="cards-grid">
+
+<a class="feature-card" href="quran.html">
+<span class="card-icon">📖</span>
+<h3>القرآن الكريم</h3>
+<p>سور قصيرة وآيات مباركة</p>
+</a>
+
+<a class="feature-card" href="dua.html">
+<span class="card-icon">🤲</span>
+<h3>الأدعية</h3>
+<p>أدعية يومية متنوعة</p>
+</a>
+
+<a class="feature-card" href="azkar.html">
+<span class="card-icon">🕋</span>
+<h3>الأذكار</h3>
+<p>أذكار الصباح والمساء</p>
+</a>
+
+<a class="feature-card" href="adhan.html">
+<span class="card-icon">🕌</span>
+<h3>الأذان والمواقيت</h3>
+<p>مواقيت الصلاة وصوت الأذان</p>
+</a>
+
+<a class="feature-card" href="tasks.html">
+<span class="card-icon">📝</span>
+<h3>المهام اليومية</h3>
+<p>إضافة المهام اليومية وحفظها</p>
+</a>
+
+<a class="feature-card" href="prayer.html">
+<span class="card-icon">✅</span>
+<h3>متابعة الصلوات</h3>
+<p>10 نقاط لكل صلاة</p>
+</a>
+
+<a class="feature-card" href="tasbeeh.html">
+<span class="card-icon">📿</span>
+<h3>عداد تسبيح</h3>
+<p>تسبيح مع حفظ تلقائي</p>
+</a>
+
+</div>
+
+</section>
+
+</main>
+
+</body>
+</html>

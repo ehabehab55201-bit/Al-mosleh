@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المهام اليومية</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #0b1f1a, #123c33, #0f2d26);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 30px 15px 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 34px;
+      color: #f6e7b0;
+    }
+
+    .page-header p {
+      margin-top: 10px;
+      color: #d8eadf;
+      font-size: 17px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .content-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 22px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .content-card h2 {
+      margin-top: 0;
+      color: #f7df8c;
+    }
+
+    .task-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .task-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      outline: none;
+      font-size: 15px;
+      background: rgba(255,255,255,0.92);
+      color: #111;
+    }
+
+    .task-form button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #d4af37, #f4d56c);
+      color: #10251f;
+      transition: 0.25s;
+    }
+
+    .task-form button:hover {
+      transform: translateY(-1px);
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .task-list li {
+      background: rgba(255,255,255,0.08);
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .task-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .delete-btn {
+      background: #b42323;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .question-card p {
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    .status-text {
+      margin-top: 12px;
+      font-weight: bold;
+      min-height: 28px;
+    }
+
+    .score-text {
+      color: #f6e7b0;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .timer-box {
+      margin-top: 10px;
+      color: #cde8d6;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .prize-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .prize-box h3 {
+      margin-top: 0;
+      color: #fff6c7;
+    }
+
+    .winner-id {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 10px;
+      font-weight: bold;
+      color: #fff8d6;
+    }
+
+    @media (max-width: 600px) {
+      .page-header h1 {
+        font-size: 28px;
+      }
+
+      .task-form {
+        flex-direction: column;
+      }
+
+      .task-form button,
+      .task-form input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <header class="page-header">
+    <h1>تسجيل المهام اليومية</h1>
+    <p>اكتب مهامك واحفظها بسهولة</p>
+  </header>
+
+  <main class="container">
+    <section class="content-card">
+      <h2>أضف مهمة جديدة</h2>
+      <div class="task-form">
+        <input type="text" id="taskInput" placeholder="اكتب المهمة هنا..." />
+        <button onclick="addTask()">إضافة</button>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+
+    <section class="content-card question-card">
+      <h2>السؤال الديني اليومي</h2>
+      <p id="questionText">جارٍ تحميل سؤال اليوم...</p>
+
+      <div class="task-form">
+        <input type="text" id="answerInput" placeholder="اكتب إجابتك هنا..." />
+        <button id="answerBtn" onclick="checkAnswer()">إرسال الإجابة</button>
+      </div>
+
+      <p id="questionStatus" class="status-text"></p>
+      <p id="scoreText" class="score-text">عدد الإجابات الصحيحة: 0 / 30</p>
+      <div id="timerBox" class="timer-box"></div>
+
+      <div id="prizeBox" class="prize-box" style="display:none;">
+        <h3>🎉 مبروك 🎉</h3>
+        <p>مبروك كسبت كورس من <strong>Code Box</strong></p>
+        <p>الـ ID الخاص بك:</p>
+        <span id="winnerId" class="winner-id"></span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================
+    // المهام اليومية
+    // =========================
+    let tasks = JSON.parse(localStorage.getItem("daily_tasks")) || [];
+
+    function saveTasks() {
+      localStorage.setItem("daily_tasks", JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+      const taskList = document.getElementById("taskList");
+      taskList.innerHTML = "";
+
+      tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <span class="task-text">${task}</span>
+          <button class="delete-btn" onclick="deleteTask(${index})">حذف</button>
+        `;
+        taskList.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      const taskInput = document.getElementById("taskInput");
+      const taskText = taskInput.value.trim();
+
+      if (taskText === "") return;
+
+      tasks.push(taskText);
+      saveTasks();
+      renderTasks();
+      taskInput.value = "";
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      saveTasks();
+      renderTasks();
+    }
+
+    renderTasks();
+
+    // =========================
+    // الأسئلة الدينية
+    // =========================
+    const questions = [
+      { q: "ما هي أقصر سورة في القرآن؟", a: "الكوثر" },
+      { q: "كم عدد أركان الإسلام؟", a: "5" },
+      { q: "ما هو أول مسجد بني في الإسلام؟", a: "مسجد قباء" },
+      { q: "كم عدد الصلوات المفروضة في اليوم؟", a: "5" },
+      { q: "في أي شهر يصوم المسلمون؟", a: "رمضان" },
+      { q: "ما اسم كتاب المسلمين؟", a: "القرآن" },
+      { q: "ما اسم أم النبي عيسى عليه السلام؟", a: "مريم" },
+      { q: "من هو خاتم الأنبياء؟", a: "محمد" },
+      { q: "كم عدد سور القرآن؟", a: "114" },
+      { q: "ما هي أطول سورة في القرآن؟", a: "البقرة" },
+      { q: "ما هي أول سورة في القرآن؟", a: "الفاتحة" },
+      { q: "ما هي آخر سورة في القرآن؟", a: "الناس" },
+      { q: "من هو أول مؤذن في الإسلام؟", a: "بلال" },
+      { q: "من النبي الذي ابتلعه الحوت؟", a: "يونس" },
+      { q: "من هو أول الخلفاء الراشدين؟", a: "ابو بكر" },
+      { q: "ما هي الصلاة الوسطى؟", a: "العصر" },
+      { q: "كم عدد أجزاء القرآن؟", a: "30" },
+      { q: "ما اسم الغار الذي نزل فيه الوحي؟", a: "غار حراء" },
+      { q: "من النبي الذي بنى السفينة؟", a: "نوح" },
+      { q: "ما هي ليلة نزول القرآن؟", a: "ليلة القدر" },
+      { q: "ما هي القبلة التي يتجه إليها المسلمون؟", a: "الكعبة" },
+      { q: "كم عدد أركان الإيمان؟", a: "6" },
+      { q: "من النبي الذي كلمه الله؟", a: "موسى" },
+      { q: "ما هي السورة التي تسمى قلب القرآن؟", a: "يس" },
+      { q: "من هو أبو الأنبياء؟", a: "ابراهيم" },
+      { q: "كم مرة ذكر اسم محمد في القرآن؟", a: "4" },
+      { q: "ما اسم زوجة النبي محمد صلى الله عليه وسلم الأولى؟", a: "خديجة" },
+      { q: "من الصحابي الذي نام في فراش النبي ليلة الهجرة؟", a: "علي" },
+      { q: "ما اسم والد النبي محمد صلى الله عليه وسلم؟", a: "عبدالله" },
+      { q: "ما اسم المدينة التي هاجر إليها النبي؟", a: "المدينة" }
+    ];
+
+    const questionText = document.getElementById("questionText");
+    const answerInput = document.getElementById("answerInput");
+    const questionStatus = document.getElementById("questionStatus");
+    const scoreText = document.getElementById("scoreText");
+    const timerBox = document.getElementById("timerBox");
+    const answerBtn = document.getElementById("answerBtn");
+    const prizeBox = document.getElementById("prizeBox");
+    const winnerId = document.getElementById("winnerId");
+
+    let score = parseInt(localStorage.getItem("quiz_score")) || 0;
+    let questionStartTime = parseInt(localStorage.getItem("question_start_time")) || 0;
+    let currentQuestionIndex = parseInt(localStorage.getItem("current_question_index"));
+    let answeredCurrentQuestion = localStorage.getItem("answered_current_question") === "true";
+    let savedWinnerId = localStorage.getItem("course_winner_id") || "";
+
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    function normalizeText(text) {
+      return text
+        .trim()
+        .toLowerCase()
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/[ى]/g, "ي")
+        .replace(/\s+/g, " ");
+    }
+
+    function updateScore() {
+      scoreText.textContent = `عدد الإجابات الصحيحة: ${score} / 30`;
+    }
+
+    function generateWinnerId() {
+      return "CB-" + Math.floor(100000 + Math.random() * 900000);
+    }
+
+    function createNewQuestionCycle() {
+      const now = Date.now();
+
+      if (isNaN(currentQuestionIndex) || currentQuestionIndex < 0 || currentQuestionIndex >= questions.length) {
+        currentQuestionIndex = 0;
+      } else {
+        currentQuestionIndex = (currentQuestionIndex + 1) % questions.length;
+      }
+
+      questionStartTime = now;
+      answeredCurrentQuestion = false;
+
+      localStorage.setItem("question_start_time", questionStartTime);
+      localStorage.setItem("current_question_index", currentQuestionIndex);
+      localStorage.setItem("answered_current_question", "false");
+    }
+
+    function initializeQuestion() {
+      const now = Date.now();
+
+      if (!questionStartTime || isNaN(currentQuestionIndex)) {
+        currentQuestionIndex = 0;
+        questionStartTime = now;
+        answeredCurrentQuestion = false;
+
+        localStorage.setItem("question_start_time", questionStartTime);
+        localStorage.setItem("current_question_index", currentQuestionIndex);
+        localStorage.setItem("answered_current_question", "false");
+      } else if (now - questionStartTime >= DAY_MS) {
+        createNewQuestionCycle();
+      }
+
+      questionText.textContent = questions[currentQuestionIndex].q;
+      updateScore();
+      restorePrize();
+      updateQuestionAvailability();
+    }
+
+    function updateQuestionAvailability() {
+      const now = Date.now();
+      const endTime = questionStartTime + DAY_MS;
+      const remaining = endTime - now;
+
+      if (remaining <= 0) {
+        createNewQuestionCycle();
+        questionText.textContent = questions[currentQuestionIndex].q;
+        questionStatus.textContent = "";
+        answerInput.disabled = false;
+        answerBtn.disabled = false;
+        answerInput.value = "";
+        timerBox.textContent = "سؤال جديد متاح الآن 🌙";
+        return;
+      }
+
+      if (answeredCurrentQuestion) {
+        answerInput.disabled = true;
+        answerBtn.disabled = true;
+
+        const hours = Math.floor(remaining / (1000 * 60 * 60));
+        const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+
+        timerBox.textContent = `لقد أجبت على سؤال اليوم. السؤال التالي بعد ${hours} ساعة و ${minutes} دقيقة`;
+      } else {
+        answerInput.disabled = false;
+        answerBtn.disabled = false;
+        timerBox.textContent = "متاح لك سؤال واحد فقط خلال 24 ساعة";
+      }
+    }
+
+    function restorePrize() {
+      if (savedWinnerId) {
+        prizeBox.style.display = "block";
+        winnerId.textContent = savedWinnerId;
+      }
+    }
+
+    function checkAnswer() {
+      if (answeredCurrentQuestion) {
+        questionStatus.style.color = "#ffd166";
+        questionStatus.textContent = "لقد أجبت بالفعل على سؤال اليوم";
+        return;
+      }
+
+      const userAnswer = normalizeText(answerInput.value);
+      const correctAnswer = normalizeText(questions[currentQuestionIndex].a);
+
+      if (!userAnswer) {
+        questionStatus.style.color = "#ffb3b3";
+        questionStatus.textContent = "من فضلك اكتب الإجابة أولًا";
+        return;
+      }
+
+      answeredCurrentQuestion = true;
+      localStorage.setItem("answered_current_question", "true");
+
+      if (
+        userAnswer === correctAnswer ||
+        correctAnswer.includes(userAnswer) ||
+        userAnswer.includes(correctAnswer)
+      ) {
+        score++;
+        localStorage.setItem("quiz_score", score);
+        questionStatus.style.color = "#9cffb3";
+        questionStatus.textContent = "إجابة صحيحة ✅ بارك الله فيك";
+      } else {
+        questionStatus.style.color = "#ff9f9f";
+        questionStatus.textContent = `إجابة خاطئة ❌ الإجابة الصحيحة هي: ${questions[currentQuestionIndex].a}`;
+      }
+
+      updateScore();
+      answerInput.value = "";
+      updateQuestionAvailability();
+
+      if (score >= 30 && !savedWinnerId) {
+        savedWinnerId = generateWinnerId();
+        localStorage.setItem("course_winner_id", savedWinnerId);
+        prizeBox.style.display = "block";
+        winnerId.textContent = savedWinnerId;
+      }
+    }
+
+    initializeQuestion();
+    setInterval(updateQuestionAvailability, 60000);
+  </script>
+</body>
+</html>
